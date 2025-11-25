@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Seating Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Exam Seating Management System</h1>
+
+    <nav>
+        <a href="departments.html">Departments</a> | 
+        <a href="semesters.html">Semesters</a> | 
+        <a href="students.html">Students</a> | 
+        <a href="rooms.html">Rooms</a> | 
+        <a href="plans.html">Seating Plans</a>
+    </nav>
+
+    <hr>
+
+    <!-- Sample Table to test populateTable -->
+    <h2>Departments</h2>
+    <table id="departmentsTable" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be populated by JS -->
+        </tbody>
+    </table>
+    <button onclick="loadDepartments()">Load Departments</button>
+
+    <hr>
+
+    <!-- Sample button to test PDF generation -->
+    <h2>Generate Sample Seating Plan PDF</h2>
+    <button onclick="generateSeatingPDF(1)">Download PDF</button>
+
+    <!-- JS Scripts -->
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <script>
+        // Example: Fetch and populate departments table
+        function loadDepartments() {
+            fetchData('get_departments.php', function(data) {
+                populateTable('departmentsTable', data, ['id', 'name']);
+            });
+        }
+    </script>
+</body>
+</html>
